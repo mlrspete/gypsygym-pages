@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gypsy Gym · Workout log</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="preload" href="./manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <div class="brand">
+        <img src="./mark.svg" width="46" alt="">
+        <svg viewBox="0 0 191 32" width="156" role="img" aria-label="Gypsy Gym" fill="currentColor">
+          <g transform="translate(7 1) skewX(-12)" fill-rule="evenodd">
+            <path id="g" d="M20 10h-8V8a2 2 0 0 0-4 0v14a2 2 0 0 0 4 0v-4h-2v-6h10v15Q16 30 10 30 0 30 0 21V10Q0 0 10 0t10 10"/>
+            <path id="y" d="M21 1h8l3 11 3-11h8l-7 19v9h-8v-9z"/>
+            <path d="M44 1h11q9 0 9 9v2q0 9-9 9h-3v8h-8zm8 6v8h1q3 0 3-3v-2q0-3-3-3z"/>
+            <path d="M85 10h-8V8a2 2 0 0 0-4 0q0 2 5 4 7 3 7 9 0 9-10 9T65 20h8q0 4 2 4t2-2q0-2-5-4-7-3-7-9 0-9 10-9t10 10"/>
+            <use href="#y" x="65"/>
+            <use href="#g" x="115"/>
+            <use href="#y" x="115"/>
+            <path d="M159 1h9l3 13 3-13h9v28h-7V16l-3 13h-4l-3-13v13h-7z"/>
+          </g>
+        </svg>
+      </div>
+      <button data-do="recent" class="recent"><span data-icon="history"></span>Recent<span class="wide"> workouts</span><span data-icon="down"></span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="titlebar">
+      <div class="heading">
+        <h1><label>
+          <span class="name-field"><span id="measure" aria-hidden="true">New workout</span><input id="title" placeholder="New workout" aria-label="Workout name" autocomplete="off"></span>
+          <span data-icon="edit"></span>
+        </label></h1>
+        <div class="date"><span data-icon="calendar"></span><time></time></div>
+      </div>
+      <div class="actions">
+        <button data-do="undo" aria-label="Undo" title="Undo" disabled><span data-icon="undo"></span><span class="wide">Undo</span></button>
+        <button data-do="cancel" hidden>Cancel</button>
+        <button data-do="finish" class="dark"><span data-icon="check"></span><span id="finish-text">Finish<span class="wide"> workout</span></span></button>
+      </div>
+    </div>
+    <div class="workspace">
+      <div class="writing">
+        <section class="pad" aria-label="Workout notes">
+          <div class="binding" aria-hidden="true"></div>
+          <div class="paper">
+            <div class="lines">
+              <div id="messages"></div>
+              <textarea rows="2" id="entry" aria-label="Workout notes" placeholder="Type a set or paste your notes…&#10;e.g. Bench 80x8, 8, 7" autofocus></textarea>
+            </div>
+            <div class="paper-actions">
+              <button data-do="help"><span data-icon="help"></span>Examples</button>
+              <button data-do="send" class="primary">Send<span data-icon="arrow"></span></button>
+            </div>
+          </div>
+        </section>
+        <div class="below"><span id="storage"></span><span class="shortcut">Ctrl + Enter to send</span></div>
+      </div>
+      <section class="record" aria-labelledby="record-heading">
+        <div class="record-head"><h2 id="record-heading"><span data-icon="list"></span>Session log</h2><span id="count"></span></div>
+        <button data-do="use-all" hidden><span data-icon="repeat"></span>Use all last sets</button>
+        <div id="items"></div>
+      </section>
+    </div>
+    <datalist id="known"></datalist>
+  </main>
+  <dialog aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
